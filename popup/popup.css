@@ -1,0 +1,172 @@
+/*
+ * Pitch for Songsterr: popup
+ * Same colors, bevels and rows as the popup of Classic Skin (SongsterrLegacy).
+ */
+
+:root {
+  --sc-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sc-radius: 3px;
+
+  --sc-bg:             #1b1c1f;
+  --sc-surface:        #232428;
+  --sc-border:         #0e0f11;
+  --sc-divider:        #36383e;
+  --sc-text:           #e4e5e8;
+  --sc-text-muted:     #a5a9b1;
+  --sc-selected-bg:    #29405f;
+  --sc-selected-fg:    #9cc4ff;
+  --sc-focus:          #74abff;
+  --sc-highlight:      rgba(255, 255, 255, 0.07);
+  --sc-shade:          rgba(0, 0, 0, 0.30);
+  --sc-shade-strong:   rgba(0, 0, 0, 0.45);
+  --sc-btn-top:        #303237;
+  --sc-btn-bottom:     #2a2c31;
+  --sc-btn-hover-top:  #383a40;
+  --sc-btn-hover-bottom:#313338;
+  --sc-btn-pressed:    #222327;
+  --sc-bar-top:        #26282c;
+  --sc-bar-bottom:     #212226;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --sc-bg:             #e9ebee;
+    --sc-surface:        #f3f4f6;
+    --sc-border:         #aeb3bb;
+    --sc-divider:        #cfd3d9;
+    --sc-text:           #1c1e22;
+    --sc-text-muted:     #4f545c;
+    --sc-selected-bg:    #d6e5fa;
+    --sc-selected-fg:    #0f4fa8;
+    --sc-focus:          #1b66d2;
+    --sc-highlight:      rgba(255, 255, 255, 0.75);
+    --sc-shade:          rgba(0, 0, 0, 0.10);
+    --sc-shade-strong:   rgba(0, 0, 0, 0.18);
+    --sc-btn-top:        #fdfdfe;
+    --sc-btn-bottom:     #f1f2f4;
+    --sc-btn-hover-top:  #ffffff;
+    --sc-btn-hover-bottom:#f7f8f9;
+    --sc-btn-pressed:    #e3e5e9;
+    --sc-bar-top:        #f6f7f8;
+    --sc-bar-bottom:     #eceef1;
+    color-scheme: light;
+  }
+}
+
+:root {
+  --sc-bevel:         inset 0 1px 0 var(--sc-highlight), inset 0 -1px 0 var(--sc-shade);
+  --sc-bevel-pressed: inset 0 1px 2px var(--sc-shade-strong);
+  --sc-bar-bg:        linear-gradient(to bottom, var(--sc-bar-top), var(--sc-bar-bottom));
+  --sc-btn-bg:        linear-gradient(to bottom, var(--sc-btn-top), var(--sc-btn-bottom));
+  --sc-btn-bg-hover:  linear-gradient(to bottom, var(--sc-btn-hover-top), var(--sc-btn-hover-bottom));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--sc-bg);
+  color: var(--sc-text);
+  font: 13px/1.25 var(--sc-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.muted { color: var(--sc-text-muted); }
+
+/* ---------- Title bar / status bar ---------- */
+.titlebar,
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--sc-bar-bg);
+}
+.titlebar {
+  border-bottom: 1px solid var(--sc-border);
+  box-shadow: inset 0 1px 0 var(--sc-highlight);
+}
+.titlebar h1 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.titlebar .version {
+  margin-left: auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.statusbar {
+  border-top: 1px solid var(--sc-border);
+  box-shadow: inset 0 1px 0 var(--sc-highlight);
+  font-size: 11px;
+}
+
+/* ---------- Rows ---------- */
+.panel {
+  padding: 8px 12px;
+  background: var(--sc-surface);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+.row .name {
+  width: 76px;
+  color: var(--sc-text-muted);
+}
+#status {
+  min-height: 48px;           /* its longest text, so the popup keeps its size */
+  margin: 0;
+  padding: 8px 0 6px;
+  border-top: 1px solid var(--sc-divider);
+}
+
+/* ---------- Pitch ---------- */
+.btn {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-btn-bg);
+  box-shadow: var(--sc-bevel);
+  color: var(--sc-text);
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:hover { background: var(--sc-btn-bg-hover); }
+.btn:active {
+  background: var(--sc-btn-pressed);
+  box-shadow: var(--sc-bevel-pressed);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--sc-focus);
+  outline-offset: -2px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+[data-step] { width: 34px; }
+#reset { margin-left: auto; }
+#value {
+  width: 48px;
+  height: 28px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-btn-pressed);
+  box-shadow: var(--sc-bevel-pressed);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 26px;
+  text-align: center;
+}
+#value.shifted {              /* as a selected button in Classic Skin */
+  background: var(--sc-selected-bg);
+  color: var(--sc-selected-fg);
+}
