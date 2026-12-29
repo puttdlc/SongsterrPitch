@@ -1,5 +1,5 @@
 /*
- * Pitch for Songsterr: the video's sound
+ * Songsterr Pitch: the video's sound
  * Runs inside the YouTube player that Songsterr embeds (Orig.), and in no
  * other YouTube player (manifest.json, include_globs). Plays the video's sound
  * through pitch-worklet.js, `semitones` up or down.
@@ -61,7 +61,7 @@
       apply();
     } catch (error) {
       state = 'failed';
-      console.warn('Pitch for Songsterr:', error);
+      console.warn('Songsterr Pitch:', error);
     }
   }
 

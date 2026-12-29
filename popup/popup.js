@@ -1,5 +1,5 @@
 /*
- * Pitch for Songsterr: popup
+ * Songsterr Pitch: popup
  * Saves the pitch. src/video-pitch.js picks the change up by itself, and is
  * only asked how it is going, for the status line.
  */

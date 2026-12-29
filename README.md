@@ -1,6 +1,6 @@
-# Pitch for Songsterr
+# Pitch - Songsterr Extension
 
-Unofficial. Not affiliated with or endorsed by Songsterr or YouTube.
+Not affiliated with or endorsed by Songsterr or YouTube.
 
 A small browser extension that plays the YouTube video on a Songsterr tab
 (Orig.) up to 12 semitones higher or lower, without changing its speed.

@@ -1,5 +1,5 @@
 /*
- * Pitch for Songsterr: the pitch shifter, run on the browser's audio
+ * Songsterr Pitch: the pitch shifter, run on the browser's audio
  * thread for video-pitch.js.
  *
  * The sound is written into a short buffer at normal speed and read back

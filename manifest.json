@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Pitch for Songsterr (unofficial)",
+  "name": "Pitch - Songsterr Extension",
   "short_name": "Songsterr Pitch",
   "version": "0.1.0",
   "description": "Plays the YouTube video on a Songsterr tab higher or lower, without changing its speed.",
@@ -44,7 +44,7 @@
     }
   ],
   "action": {
-    "default_title": "Pitch for Songsterr",
+    "default_title": "Pitch - Songsterr Extension",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
